@@ -47,6 +47,13 @@ def test_demo_account_is_verified_and_arms_demo_gate():
     manager = AccountManager(FakeAdapter(snap()))
     result = manager.switch_account(profile(), "secret")
     assert result.connected
+    assert manager.execution_state is ExecutionState.DISARMED
+
+
+def test_demo_only_arms_after_explicit_successful_preflight():
+    manager = AccountManager(FakeAdapter(snap()))
+    result = manager.switch_account(profile(), "secret", demo_preflight_passed=True)
+    assert result.connected
     assert manager.execution_state is ExecutionState.ARMED_DEMO
 
 
