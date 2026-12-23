@@ -1,0 +1,43 @@
+[runtime]
+mode = "research"
+live_enabled = false
+symbol = "XAUUSD"
+broker = "HFM"
+
+[portfolio]
+max_open_positions = 8
+# Intentionally unset: live mode must fail closed until these are reviewed.
+max_open_risk_account_currency = 0.0
+max_daily_drawdown_pct = 0.0
+max_peak_drawdown_pct = 0.0
+minimum_margin_level_pct = 0.0
+
+[agents.A1_BARCHART]
+enabled = true
+magic_number = 41001
+max_positions = 2
+schedule = "configured_sessions_only"
+# Configure exact four session windows and data provider before use.
+
+[agents.A2_MSNR_STORYLINE]
+enabled = true
+magic_number = 41002
+max_positions = 2
+scan_mode = "continuous"
+
+[agents.A3_MSNR_APEX]
+enabled = true
+magic_number = 41003
+max_positions = 2
+scan_mode = "continuous"
+
+[agents.A4_M15_LIQUIDITY]
+enabled = true
+magic_number = 41004
+max_positions = 2
+scan_mode = "continuous"
+
+[market_data]
+max_quote_age_ms = 0
+max_spread_points = 0
+# Zero values are placeholders that intentionally block live preflight.
