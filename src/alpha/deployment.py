@@ -21,6 +21,8 @@ class DeploymentChecks:
     quote_is_fresh: bool
     spread_within_limit: bool
     risk_limits_configured: bool
+    margin_sufficient: bool
+    reconciliation_clean: bool
     kill_switch_clear: bool
 
 
@@ -48,6 +50,8 @@ def deployment_arm_decision(
         "Market quote is stale or unavailable": checks.quote_is_fresh,
         "Spread is outside the configured limit": checks.spread_within_limit,
         "Risk limits are missing or invalid": checks.risk_limits_configured,
+        "Free margin or margin level is insufficient": checks.margin_sufficient,
+        "Broker reconciliation has unresolved discrepancies": checks.reconciliation_clean,
         "Emergency kill switch is active": checks.kill_switch_clear,
         "Hedging account mode is not verified": checks.hedging_mode_verified,
     }
