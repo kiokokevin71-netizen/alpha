@@ -82,6 +82,8 @@ class AccountManager:
         password: str,
         *,
         live_confirmation: str = "",
+        demo_preflight_passed: bool = False,
+        auto_arm_demo_on_deploy: bool = True,
     ) -> SwitchResult:
         # Fail closed first: never carry an armed state across an account switch.
         self.execution_state = ExecutionState.DISARMED
@@ -120,8 +122,12 @@ class AccountManager:
             if snapshot.trade_mode != self.MT5_DEMO:
                 self._adapter.disconnect()
                 return SwitchResult(False, ExecutionState.HALTED, "Selected profile is Demo but broker reports a non-demo account.")
-            self.execution_state = ExecutionState.ARMED_DEMO
-            message = "Verified HFM demo account. Demo execution gate armed; strategy readiness is checked separately."
+            if auto_arm_demo_on_deploy and demo_preflight_passed:
+                self.execution_state = ExecutionState.ARMED_DEMO
+                message = "Verified HFM demo account. Deployment preflight passed; demo execution gate armed."
+            else:
+                self.execution_state = ExecutionState.DISARMED
+                message = "Verified HFM demo account connected. Execution remains disarmed until deployment preflight passes."
         else:
             if snapshot.trade_mode != self.MT5_REAL:
                 self._adapter.disconnect()
