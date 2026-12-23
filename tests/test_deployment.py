@@ -16,6 +16,8 @@ def valid_checks(**overrides):
         quote_is_fresh=True,
         spread_within_limit=True,
         risk_limits_configured=True,
+        margin_sufficient=True,
+        reconciliation_clean=True,
         kill_switch_clear=True,
     )
     values.update(overrides)
@@ -37,6 +39,16 @@ def test_demo_stays_disarmed_if_any_preflight_check_fails():
     )
     assert not result.armed
     assert "MT5 is not connected" in result.reasons
+
+
+def test_unreconciled_broker_positions_block_auto_arm():
+    result = deployment_arm_decision(
+        ExecutionMode.DEMO,
+        valid_checks(reconciliation_clean=False),
+        auto_arm_demo_on_deploy=True,
+    )
+    assert not result.armed
+    assert "Broker reconciliation has unresolved discrepancies" in result.reasons
 
 
 def test_live_never_auto_arms():
