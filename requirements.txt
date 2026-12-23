@@ -1,0 +1,4 @@
+streamlit>=1.38
+MetaTrader5>=5.0.45; platform_system == "Windows"
+keyring>=25.0
+pytest>=8.0
