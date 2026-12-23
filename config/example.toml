@@ -1,5 +1,6 @@
 [runtime]
 mode = "research"
+auto_arm_demo_on_deploy = true
 live_enabled = false
 symbol = "XAUUSD"
 broker = "HFM"
@@ -17,7 +18,6 @@ enabled = true
 magic_number = 41001
 max_positions = 2
 schedule = "configured_sessions_only"
-# Configure exact four session windows and data provider before use.
 
 [agents.A2_MSNR_STORYLINE]
 enabled = true
@@ -40,4 +40,4 @@ scan_mode = "continuous"
 [market_data]
 max_quote_age_ms = 0
 max_spread_points = 0
-# Zero values are placeholders that intentionally block live preflight.
+# Zero values intentionally block deployment arming until configured.
